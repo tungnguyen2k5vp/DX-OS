@@ -103,7 +103,9 @@
           <div hlmCardContent>
             <div class="overflow-x-auto">
               <table class="w-full min-w-[720px] table-fixed text-left text-sm">
-                <caption class="sr-only">Danh sách hàng hóa trong phiếu mua sắm</caption>
+                <caption class="sr-only">
+                  Danh sách hàng hóa trong phiếu mua sắm
+                </caption>
                 <colgroup>
                   <col class="w-12" />
                   <col />
@@ -154,8 +156,12 @@
                 </tbody>
                 <tfoot class="border-t border-border">
                   <tr>
-                    <th class="px-3 py-4 text-right text-sm font-semibold" colspan="4">Tổng cộng</th>
-                    <td class="px-3 py-4 text-right text-lg font-semibold tabular-nums whitespace-nowrap">
+                    <th class="px-3 py-4 text-right text-sm font-semibold" colspan="4">
+                      Tổng cộng
+                    </th>
+                    <td
+                      class="px-3 py-4 text-right text-lg font-semibold tabular-nums whitespace-nowrap"
+                    >
                       {{ current.totalAmount | dxMoney: current.currency }}
                     </td>
                   </tr>

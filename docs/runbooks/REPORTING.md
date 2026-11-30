@@ -69,8 +69,8 @@ Giá trị tiền luôn được nhóm theo `currency`; không cộng VND và ng
 | Vai trò | Angular `/reports` | API báo cáo | Phạm vi |
 |---|---:|---:|---|
 | `finance` | Có | Có | Tổ chức của user |
-| `auditor` | Có | Có | Toàn bộ dữ liệu báo cáo |
-| `dx_admin` | Có | Có | Toàn bộ dữ liệu báo cáo |
+| `auditor` | Có | Có | Tổ chức của user |
+| `dx_admin` | Có | Có | Tổ chức của user |
 | `employee` | Không | 403 | Không có |
 | `department_manager` | Không | 403 | Không có |
 | `ai_operator` | Không | 403 | Không có |

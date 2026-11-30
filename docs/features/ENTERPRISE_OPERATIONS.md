@@ -39,10 +39,11 @@ Finance quản lý địa chỉ, ngân hàng, tài khoản, hợp đồng/hạn 
 ## 5. Notification/outbox
 
 - Mutation nghiệp vụ enqueue `outbox_events` trong cùng PostgreSQL transaction.
-- Worker claim batch bằng `FOR UPDATE SKIP LOCKED`, materialize notification và đánh dấu processed trong một transaction.
+- Worker claim batch bằng `FOR UPDATE SKIP LOCKED`; mỗi sự kiện dùng savepoint để lỗi delivery được cô lập. Notification và trạng thái processed được commit cùng transaction.
 - Audience có thể là user, role và department; actor bị loại khỏi audience.
 - UI có unread badge, danh sách, đánh dấu một/tất cả đã đọc.
-- Worker retry event lỗi; production cần alert theo backlog và `attempts`.
+- Lỗi delivery tăng `attempts`, lưu `last_error` và hẹn thử lại sau 2, 4, 8 rồi 16 giây. Lần lỗi thứ năm chuyển sang `DEAD`, các sự kiện còn lại tiếp tục được xử lý.
+- Một sự kiện chỉ tạo một notification qua unique key `outbox_event_id`. Sau khi delivery phục hồi, lỗi cũ được xóa. Vận hành kiểm tra riêng backlog `PENDING` và `DEAD`.
 
 ## 6. Trung tâm chính sách
 

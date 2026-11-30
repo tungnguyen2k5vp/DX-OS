@@ -26,6 +26,10 @@ Keycloak, PostgreSQL, Nextcloud và Metabase chạy độc lập, được ghép
 - Báo cáo Angular và dashboard Metabase đọc từ schema reporting chỉ đọc.
 - OpenAPI contract, smoke test PowerShell và CI cho backend, frontend, contract.
 
+Đợt củng cố ngày 30/11/2026 bổ sung kiểm thử PostgreSQL cho cạnh tranh ngân sách,
+duyệt cùng phiên bản, replay, data scope và retry thông báo. Hướng dẫn demo năm phút,
+đóng góp cá nhân và kết quả kiểm chứng nằm trong [bàn giao portfolio](docs/PORTFOLIO_HANDOVER.md).
+
 ## Kiến trúc
 
 ```text
