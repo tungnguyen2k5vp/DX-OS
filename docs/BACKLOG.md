@@ -124,7 +124,7 @@ sidebar_position: 90
 - [x] Trung tâm kiểm toán tra cứu bằng chứng nghiệp vụ.
 - [x] Trung tâm chính sách cho SLA/ngưỡng chứng từ; admin ghi, auditor chỉ đọc.
 - [x] Rate limit 120 request/phút theo principal, trả `429` và `Retry-After`.
-- [ ] Lịch thanh toán nhiều đợt/partial payment và nhiều hóa đơn trên một purchase order.
+- [x] Ghi nhận partial payment và nhiều hóa đơn trên một purchase order; kiểm tra số dư còn lại và replay.
 - [ ] Credit note, thuế VAT và đồng bộ sao kê ngân hàng thực tế.
 
 **Exit:** smoke test đi từ draft đến paid, kiểm tra scope của Employee/Manager/Finance/Auditor/Admin và khôi phục policy sau test.

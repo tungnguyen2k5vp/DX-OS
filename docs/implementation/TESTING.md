@@ -23,6 +23,25 @@ Không dùng E2E để thay unit test business rule.
 
 ### Integration
 
+Bộ chạy tự động nằm ở `backend/integration/workflow_test.go`. Khi có biến
+`DXOS_TEST_DATABASE_URL`, mỗi lượt tạo một database `dxos_test_*` mới, chạy migration
+bằng entry point `cmd/migrate` hai lần để kiểm tra checksum, rồi dọn đúng database vừa tạo.
+Tài khoản kiểm thử cần quyền tạo database. URL đầu vào cũng phải trỏ tới một database
+`dxos_test_*`; CI dùng PostgreSQL service riêng. Thiếu biến này, nhóm integration được
+bỏ qua và unit test vẫn chạy.
+
+```powershell
+# Dùng tài khoản và instance dành riêng cho kiểm thử.
+$env:DXOS_TEST_DATABASE_URL = 'postgres://dxos_test:<password>@127.0.0.1:5432/dxos_test_ci?sslmode=disable'
+Set-Location backend
+go test -race -count=1 -timeout=5m ./...
+```
+
+Tám kịch bản kiểm tra tranh ngân sách và rollback, duyệt cùng phiên bản, replay đồng thời,
+phân quyền phòng ban/tổ chức, sự kiện lỗi cùng sự kiện hợp lệ, phục hồi delivery,
+giới hạn năm lần thử và hai worker cùng xử lý. Fixture gây lỗi bằng trigger chỉ tồn tại
+trong database kiểm thử của lượt chạy.
+
 - repository với PostgreSQL thật;
 - migration từ database rỗng;
 - transaction rollback;
@@ -117,16 +136,13 @@ Con số phải được đo trên môi trường Demo/UAT và ghi hardware/data
 
 ## 9. CI gate
 
-- format/lint.
-- Go unit + race test cho package quan trọng.
-- Angular lint/test/build.
-- OpenAPI/event schema lint.
-- migration test.
-- dependency/security scan.
-- secret scan.
-- image build.
+- Go: gofmt, vet, unit/integration test với race detector và PostgreSQL service; migration từ database rỗng và chạy lặp.
+- Angular: Prettier, unit test, production build và audit dependency production.
+- OpenAPI: Spectral lint.
+- Docusaurus: typecheck, production build/kiểm tra liên kết và audit dependency.
 
-E2E full chạy trên integration/nightly; smoke subset chạy khi deploy.
+Smoke nghiệp vụ qua Keycloak/Nextcloud và build Docker được chạy riêng khi nghiệm thu.
+Full E2E trên nightly, secret scan và image scan chưa được tự động hóa trong workflow hiện tại.
 
 ## 10. Bằng chứng nghiệm thu
 

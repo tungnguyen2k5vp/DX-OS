@@ -41,7 +41,7 @@ func main() {
 	for {
 		processed, processErr := worker.ProcessBatch(ctx, 50)
 		if processErr != nil && ctx.Err() == nil {
-			logger.Error("outbox batch failed", "error", processErr)
+			logger.Error("outbox processing failed", "processed", processed, "error", processErr)
 		} else if processed > 0 {
 			logger.Info("outbox batch processed", "count", processed)
 		}

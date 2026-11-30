@@ -145,10 +145,12 @@
     background: oklch(0.95 0.022 210 / 46%);
   }
 
-  /* Keep operational tables readable inside split panels without horizontal scrolling. */
-  .app-main table {
-    min-width: 0 !important;
-    table-layout: fixed;
+  /* Fit desktop panels; keep each table's authored scroll width on mobile. */
+  @media (min-width: 769px) {
+    .app-main table {
+      min-width: 0 !important;
+      table-layout: fixed;
+    }
   }
 
   .app-main table :is(th, td) {

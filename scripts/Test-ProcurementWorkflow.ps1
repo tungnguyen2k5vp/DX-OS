@@ -34,13 +34,15 @@ function Invoke-DxApi {
         Headers = @{ Authorization = "Bearer $Token" }
     }
     if ($null -ne $Body) {
-        $parameters.ContentType = "application/json"
+        $parameters.ContentType = "application/json; charset=utf-8"
         $parameters.Body = $Body | ConvertTo-Json -Depth 8 -Compress
     }
     if (-not [string]::IsNullOrWhiteSpace($IdempotencyKey)) {
         $parameters.Headers["Idempotency-Key"] = $IdempotencyKey
     }
-    return Invoke-RestMethod @parameters
+    # Windows PowerShell 5.1 otherwise assumes Latin-1 for JSON without a charset.
+    $response = Invoke-WebRequest -UseBasicParsing @parameters
+    return ([Text.Encoding]::UTF8.GetString($response.RawContentStream.ToArray()) | ConvertFrom-Json)
 }
 
 function Assert-Equal {
@@ -808,13 +810,7 @@ finally {
                     contactName         = $supplier.contactName
                     email               = $supplier.email
                     phone               = $supplier.phone
-                    address             = $supplier.address
-                    bankName            = $supplier.bankName
-                    bankAccountNumber   = $supplier.bankAccountNumber
-                    contractReference   = $supplier.contractReference
-                    contractExpiresOn   = $supplier.contractExpiresOn
                     complianceStatus    = $supplier.complianceStatus
-                    performanceScore    = $supplier.performanceScore
                     businessNote        = "Bản ghi tạm của kiểm thử tự động; được lưu trữ để không xuất hiện trong danh sách nghiệp vụ."
                     status              = "INACTIVE"
                     riskLevel           = $supplier.riskLevel

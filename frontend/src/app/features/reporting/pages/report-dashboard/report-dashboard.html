@@ -27,35 +27,35 @@
     [formGroup]="filters"
     (ngSubmit)="applyFilters()"
   >
-    <label class="grid gap-1.5 text-sm font-medium">
+    <label class="grid min-w-0 gap-1.5 text-sm font-medium">
       Từ ngày
       <input
-        class="h-10 rounded-md border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
+        class="h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
         type="date"
         formControlName="from"
       />
     </label>
-    <label class="grid gap-1.5 text-sm font-medium">
+    <label class="grid min-w-0 gap-1.5 text-sm font-medium">
       Đến ngày
       <input
-        class="h-10 rounded-md border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
+        class="h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
         type="date"
         formControlName="to"
       />
     </label>
-    <label class="grid gap-1.5 text-sm font-medium">
+    <label class="grid min-w-0 gap-1.5 text-sm font-medium">
       Trung tâm chi phí
       <input
-        class="h-10 rounded-md border border-input bg-background px-3 font-mono text-sm uppercase outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
+        class="h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 font-mono text-sm uppercase outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
         formControlName="costCenter"
         maxlength="100"
         placeholder="CC-GENERAL"
       />
     </label>
-    <label class="grid gap-1.5 text-sm font-medium">
+    <label class="grid min-w-0 gap-1.5 text-sm font-medium">
       Tiền tệ
       <input
-        class="h-10 rounded-md border border-input bg-background px-3 font-mono text-sm uppercase outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
+        class="h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 font-mono text-sm uppercase outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
         formControlName="currency"
         maxlength="3"
         placeholder="VND"
